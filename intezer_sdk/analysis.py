@@ -22,7 +22,7 @@ from intezer_sdk.sub_analysis import SubAnalysis
 logger = logging.getLogger(__name__)
 
 
-class FileAnalysis(BaseAnalysis):
+class FileAnalysis():
     def __init__(self,
                  file_path: str = None,
                  file_hash: str = None,
