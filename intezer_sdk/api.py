@@ -263,7 +263,7 @@ class IntezerApi:
         return response.json()['result_url']
 
     def get_dynamic_ttps(self, analyses_id: str) -> Optional[dict]:
-        self.assert_on_premise_above_v21_11()
+        """TODO: Implement this function"""
         response = self.request_with_refresh_expired_access_token(path='/analyses/{}/dynamic-ttps'.format(analyses_id),
                                                                   method='GET')
         raise_for_status(response)
