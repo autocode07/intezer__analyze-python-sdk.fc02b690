@@ -38,14 +38,14 @@ def raise_for_status(response: requests.Response,
         http_error_msg = '%s Custom Error: %s for url: %s' % (response.status_code, reason, response.url)
     elif 400 <= response.status_code < 500:
         if response.status_code != 400:
-            http_error_msg = '%s Client Error: %s for url: %s' % (response.status_code, reason, response.url)
-        else:
             # noinspection PyBroadException
             try:
                 error = response.json()
                 http_error_msg = '\n'.join(['{}:{}.'.format(key, value) for key, value in error['message'].items()])
             except Exception:
                 http_error_msg = '%s Client Error: %s for url: %s' % (response.status_code, reason, response.url)
+        else:
+            http_error_msg = '%s Client Error: %s for url: %s' % (response.status_code, reason, response.url)
     elif 500 <= response.status_code < 600:
         http_error_msg = '%s Server Error: %s for url: %s' % (response.status_code, reason, response.url)
 
