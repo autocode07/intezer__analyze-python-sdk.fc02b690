@@ -207,7 +207,9 @@ def get_latest_analysis(file_hash: str,
 
 
 @deprecated('This method is deprecated, use FileAnalysis.from_analysis_by_id instead to be explict')
-def get_file_analysis_by_id(analysis_id: str, api: IntezerApi = None) -> Optional[FileAnalysis]:
+def get_file_analysis_by_id(analysis_id: str, api: IntezerApi=None) ->Optional[
+    FileAnalysis]:
+    """TODO: Implement this function"""
     return FileAnalysis.from_analysis_id(analysis_id, api)
 
 
