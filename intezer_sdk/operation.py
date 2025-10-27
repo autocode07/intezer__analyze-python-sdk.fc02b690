@@ -15,12 +15,6 @@ from http import HTTPStatus
 
 class Operation:
 
-    def __init__(self, status: AnalysisStatusCode, url: str, api: IntezerApi = None):
-        self.status = status
-        self.url = url
-        self.result = None
-        self._api = api or get_global_api()
-
     def get_result(self):
         if self.status != AnalysisStatusCode.FINISHED:
 
@@ -32,6 +26,12 @@ class Operation:
             else:
                 raise errors.SubAnalysisOperationStillRunningError('operation')
         return self.result
+
+    def __init__(self, status: AnalysisStatusCode, url: str, api: IntezerApi = None):
+        self.status = status
+        self.url = url
+        self.result = None
+        self._api = api or get_global_api()
 
     def wait_for_completion(self,
                             interval: int = None,
