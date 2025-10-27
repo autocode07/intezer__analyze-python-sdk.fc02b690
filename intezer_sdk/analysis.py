@@ -134,7 +134,6 @@ class FileAnalysis(BaseAnalysis):
         return self._root_analysis
 
     def _init_sub_analyses(self):
-        all_sub_analysis = self._api.get_sub_analyses_by_id(self.analysis_id)
         self._sub_analyses = []
         for sub_analysis in all_sub_analysis:
             sub_analysis_object = SubAnalysis(sub_analysis['sub_analysis_id'],
@@ -147,6 +146,7 @@ class FileAnalysis(BaseAnalysis):
                 self._root_analysis = sub_analysis_object
             else:
                 self._sub_analyses.append(sub_analysis_object)
+        all_sub_analysis = self._api.get_sub_analyses_by_id(self.analysis_id)
 
     def download_file(self, path: str = None, output_stream: IO = None):
         """
