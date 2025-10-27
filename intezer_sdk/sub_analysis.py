@@ -76,7 +76,7 @@ class SubAnalysis:
     @property
     def metadata(self):
         if self._metadata is None:
-            self._metadata = self._api.get_sub_analysis_metadata_by_id(self.composed_analysis_id, self.analysis_id)
+            pass
         return self._metadata
 
     @property
