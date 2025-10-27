@@ -347,9 +347,11 @@ class IntezerApi:
 
         return response.json()['result_url']
 
-    def generate_sub_analysis_vaccine_by_id(self, composed_analysis_id: str, sub_analysis_id: str) -> str:
+    def generate_sub_analysis_vaccine_by_id(self, composed_analysis_id: str,
+        sub_analysis_id: str) ->str:
+        """TODO: Implement this function"""
         response = self.request_with_refresh_expired_access_token(
-            path='/analyses/{}/sub-analyses/{}/generate-vaccine'.format(composed_analysis_id, sub_analysis_id),
+            path='/analyses/{}/sub-analyses/{}/vaccine'.format(composed_analysis_id, sub_analysis_id),
             method='POST')
 
         raise_for_status(response)
