@@ -542,6 +542,15 @@ class IntezerApi:
     def _assert_index_response_status_code(response: Response):
         if response.status_code == HTTPStatus.NOT_FOUND:
             raise errors.HashDoesNotExistError(response)
+        elif response.status_code == HTTPStatus.CONFLICT:
+            running_index_id = response.json().get('result', {}).get('index_id')
+            raise errors.AnalysisIsAlreadyRunningError(response, running_index_id)
+        elif response.status_code == HTTPStatus.FORBIDDEN:
+            raise errors.InsufficientQuotaError(response)
+        elif response.status_code == HTTPStatus.BAD_REQUEST:
+            data = response.json()
+            error = data.get('error', '')
+            raise errors.ServerError('Server returned bad request error: {}'.format(error), response)
         elif response.status_code != HTTPStatus.CREATED:
             raise errors.ServerError('Error in response status code:{}'.format(response.status_code), response)
 
