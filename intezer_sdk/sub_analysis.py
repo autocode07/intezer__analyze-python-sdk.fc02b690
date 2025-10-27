@@ -70,7 +70,7 @@ class SubAnalysis:
     @property
     def code_reuse(self):
         if self._code_reuse is None:
-            self._code_reuse = self._api.get_sub_analysis_code_reuse_by_id(self.composed_analysis_id, self.analysis_id)
+            pass
         return self._code_reuse
 
     @property
